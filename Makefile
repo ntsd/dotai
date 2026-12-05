@@ -11,7 +11,7 @@ SVC ?=
 SERVICE ?= $(SVC)
 SERVICES ?= $(if $(SERVICE),$(SERVICE),$(SYSTEMD_SERVICES))
 
-.PHONY: systemd-generate systemd-link systemd-enable systemd-disable systemd-start systemd-stop systemd-restart systemd-status systemd-logs systemd-refresh nginx-link nginx-link-hermes nginx-link-agentsview nginx-link-vllm nginx-test nginx-reload sparkrun-run sparkrun-start sparkrun-stop sparkrun-status sparkrun-logs
+.PHONY: systemd-generate systemd-link systemd-enable systemd-disable systemd-start systemd-stop systemd-restart systemd-status systemd-logs systemd-refresh nginx-link nginx-link-hermes nginx-link-agentsview nginx-link-vllm nginx-test nginx-reload sparkrun-run sparkrun-start sparkrun-stop sparkrun-status sparkrun-logs sparkrun-prune
 
 systemd-generate:
 	@command -v envsubst >/dev/null 2>&1 || (echo "Error: envsubst not found. Install gettext package." && exit 1)
@@ -231,4 +231,9 @@ sparkrun-status:
 
 sparkrun-logs:
 	sparkrun logs $(SPARKRUN_RECIPE)
+
+sparkrun-prune:
+	docker system prune -af
+	@CURRENT_MODEL=$$(grep '^model:' $(SPARKRUN_RECIPE) | awk '{print $$2}' | sed 's|/|--|g'); \
+	find ~/.cache/huggingface/hub -maxdepth 1 -name 'models--*' ! -name "models--$$CURRENT_MODEL" -exec rm -rf {} +
 
