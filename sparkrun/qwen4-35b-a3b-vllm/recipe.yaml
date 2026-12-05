@@ -39,3 +39,5 @@ recipe_version: '1'
 name: Qwen4-35B-A3B-BF16-MTP
 cluster_only: false
 solo_only: true
+executor_config:
+  entrypoint: ""
