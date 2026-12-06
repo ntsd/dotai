@@ -10,6 +10,8 @@ defaults:
   tensor_parallel: 1
   gpu_memory_utilization: 0.72
   served_model_name: qwen4-35b-a3b
+env:
+  HF_HUB_OFFLINE: '0'
 command: |
   python3 -m sglang.launch_server \
     --model-path RadixArk/Qwen4-35B-A3B-NVFP4 \
