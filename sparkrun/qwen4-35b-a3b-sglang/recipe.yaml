@@ -1,0 +1,39 @@
+recipe_version: '1'
+name: Qwen4-35B-A3B-NVFP4-DFlash2
+description: SGLang serving RadixArk/Qwen4-35B-A3B-NVFP4 with RadixArk/Qwen4-35B-A3B-Dflash2 (FP8 KV, DFLASH)
+model: RadixArk/Qwen4-35B-A3B-NVFP4
+container: lmsysorg/sglang:qwen4
+mods: []
+defaults:
+  port: 8000
+  host: 0.0.0.0
+  tensor_parallel: 1
+  gpu_memory_utilization: 0.72
+  served_model_name: qwen4-35b-a3b
+command: |
+  python3 -m sglang.launch_server \
+    --model-path RadixArk/Qwen4-35B-A3B-NVFP4 \
+    --tp {tensor_parallel} \
+    --trust-remote-code \
+    --served-model-name {served_model_name} \
+    --qsa-indexer-dtype fp8_e4m3 \
+    --linear-attn-prefill-backend flashinfer \
+    --linear-attn-decode-backend flashinfer \
+    --mamba-ssm-dtype bfloat16 \
+    --no-ple-offload-embedding \
+    --mem-fraction-static {gpu_memory_utilization} \
+    --kv-cache-dtype fp8_e4m3 \
+    --speculative-algorithm DFLASH \
+    --speculative-draft-model-path RadixArk/Qwen4-35B-A3B-Dflash2 \
+    --speculative-dflash-block-size 8 \
+    --speculative-draft-kv-cache-dtype bf16 \
+    --speculative-use-block-verification \
+    --sleep-on-idle \
+    --enable-metrics \
+    --enable-cache-report \
+    --reasoning-parser qwen4 \
+    --tool-call-parser qwen4 \
+    --host {host} \
+    --port {port}
+cluster_only: false
+solo_only: true
