@@ -235,5 +235,10 @@ sparkrun-logs:
 sparkrun-prune:
 	docker system prune -af
 	@CURRENT_MODEL=$$(grep '^model:' $(SPARKRUN_RECIPE) | awk '{print $$2}' | sed 's|/|--|g'); \
-	find ~/.cache/huggingface/hub -maxdepth 1 -name 'models--*' ! -name "models--$$CURRENT_MODEL" -exec rm -rf {} +
+	DRAFT_MODEL=$$(grep -oE -- '--speculative-draft-model-path [^ ]+' $(SPARKRUN_RECIPE) | awk '{print $$2}' | sed 's|/|--|g'); \
+	if [ -n "$$DRAFT_MODEL" ]; then \
+		find ~/.cache/huggingface/hub -maxdepth 1 -name 'models--*' ! -name "models--$$CURRENT_MODEL" ! -name "models--$$DRAFT_MODEL" -exec rm -rf {} +; \
+	else \
+		find ~/.cache/huggingface/hub -maxdepth 1 -name 'models--*' ! -name "models--$$CURRENT_MODEL" -exec rm -rf {} +; \
+	fi
 
