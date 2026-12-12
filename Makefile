@@ -11,7 +11,7 @@ SVC ?=
 SERVICE ?= $(SVC)
 SERVICES ?= $(if $(SERVICE),$(SERVICE),$(SYSTEMD_SERVICES))
 
-.PHONY: systemd-generate systemd-link systemd-enable systemd-disable systemd-start systemd-stop systemd-restart systemd-status systemd-logs systemd-refresh nginx-link nginx-link-hermes nginx-link-agentsview nginx-link-vllm nginx-test nginx-reload sparkrun-run sparkrun-start sparkrun-stop sparkrun-status sparkrun-logs sparkrun-prune
+.PHONY: systemd-generate systemd-link systemd-enable systemd-disable systemd-start systemd-stop systemd-restart systemd-status systemd-logs systemd-refresh nginx-link nginx-link-hermes-dashboard nginx-link-hermes-webapp nginx-link-agentsview nginx-link-vllm nginx-test nginx-reload sparkrun-run sparkrun-start sparkrun-stop sparkrun-status sparkrun-logs sparkrun-prune
 
 systemd-generate:
 	@command -v envsubst >/dev/null 2>&1 || (echo "Error: envsubst not found. Install gettext package." && exit 1)
@@ -185,13 +185,21 @@ nginx-link:
 	@sudo systemctl reload nginx
 	@echo "Nginx reloaded successfully"
 
-nginx-link-hermes:
+nginx-link-hermes-dashboard:
 	@sudo mkdir -p $(NGINX_SITES_ENABLED)
 	@echo "Linking hermes-dashboard.pi.ntsd.dev to $(NGINX_SITES_ENABLED)/"
 	@sudo ln -sf "$(NGINX_DIR)/hermes-dashboard.pi.ntsd.dev" $(NGINX_SITES_ENABLED)/
 	@sudo nginx -t
 	@sudo systemctl reload nginx
 	@echo "Hermes dashboard nginx reloaded successfully"
+
+nginx-link-hermes-webapp:
+	@sudo mkdir -p $(NGINX_SITES_ENABLED)
+	@echo "Linking hermes-webapp.pi.ntsd.dev to $(NGINX_SITES_ENABLED)/"
+	@sudo ln -sf "$(NGINX_DIR)/hermes-webapp.pi.ntsd.dev" $(NGINX_SITES_ENABLED)/
+	@sudo nginx -t
+	@sudo systemctl reload nginx
+	@echo "Hermes webapp nginx reloaded successfully"
 
 nginx-link-agentsview:
 	@sudo mkdir -p $(NGINX_SITES_ENABLED)
