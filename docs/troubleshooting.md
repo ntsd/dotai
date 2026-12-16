@@ -6,19 +6,18 @@
 
 ```bash
 # Check status
-sudo systemctl status hermes-dashboard
+sudo systemctl status agentsview
 
 # Check logs
-sudo journalctl -u hermes-dashboard -f
+sudo journalctl -u agentsview -f
 ```
 
-**Fix:** Ensure the env files exist and have correct paths:
-- `~/hermes.env`
+**Fix:** Ensure the env file exists and has correct paths:
 - `~/agentsview.env`
 
 Verify systemd units point to the correct paths:
 ```bash
-cat /etc/systemd/system/hermes-dashboard.service | grep ExecStart
+cat /etc/systemd/system/agentsview.service | grep ExecStart
 ```
 
 ### Service won't start after reboot
@@ -34,33 +33,8 @@ make systemd-enable
 Services source `.bashrc`. If custom binaries are needed:
 
 ```bash
-# In hermes.env or .bashrc
+# In agentsview.env or .bashrc
 export PATH="$PATH:/path/to/bin"
-```
-
-### Hermes Dashboard refuses to bind to 0.0.0.0
-
-If you see this error in the dashboard logs:
-```
-Refusing to bind dashboard to 0.0.0.0 — the auth gate engages on non-loopback binds, but no auth providers are registered.
-```
-
-**Fix:** When exposing the dashboard on a public interface (`0.0.0.0`), it requires an authentication provider to be configured. You can set up basic auth in `~/hermes.env`:
-
-1. Generate a password hash for your chosen password:
-```bash
-/home/ntsd/.hermes/hermes-agent/venv/bin/python3 -c "from plugins.dashboard_auth.basic import hash_password; print(hash_password('your-password'))"
-```
-
-2. Add the username and generated password hash to `~/hermes.env`:
-```bash
-HERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin
-HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH="your-generated-hash"
-```
-
-3. Restart the dashboard service:
-```bash
-sudo systemctl restart hermes-dashboard
 ```
 
 ### AgentsView not starting or unreachable

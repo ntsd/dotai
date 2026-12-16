@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 export PATH := $(HOME)/.local/bin:$(PATH)
 
-SYSTEMD_SERVICES := hermes-dashboard agentsview
+SYSTEMD_SERVICES := agentsview
 SYSTEMD_DIR := $(CURDIR)/systemd
 NGINX_DIR := $(CURDIR)/nginx
 NGINX_SITES_ENABLED := /etc/nginx/sites-enabled
@@ -139,8 +139,6 @@ systemd-refresh-$(1):
 endef
 
 $(eval $(call SERVICE_TARGETS,agentsview,agentsview))
-$(eval $(call SERVICE_TARGETS,hermes-dashboard,hermes-dashboard))
-$(eval $(call SERVICE_TARGETS,hermes,hermes-dashboard))
 
 # Pattern rules for any other custom service name
 systemd-generate-%:

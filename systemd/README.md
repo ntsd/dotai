@@ -3,7 +3,6 @@
 To make all the agent service always run 24/7 on a Linux machine and automated start we need systemd setup.
 
 Available services:
-- `hermes-dashboard` (Hermes Agent Dashboard)
 - `agentsview` (AgentsView AI Sessions Web UI)
 
 ## Installation using Makefile (Recommended)
@@ -31,23 +30,18 @@ You can target specific services directly by name:
 ```sh
 # Link an individual service
 make systemd-link-agentsview
-make systemd-link-hermes
 
 # Enable an individual service
 make systemd-enable-agentsview
-make systemd-enable-hermes
 
 # Start an individual service
 make systemd-start-agentsview
-make systemd-start-hermes
 
 # Stop an individual service
 make systemd-stop-agentsview
-make systemd-stop-hermes
 
 # Restart an individual service
 make systemd-restart-agentsview
-make systemd-restart-hermes
 
 # Check status or logs
 make systemd-status-agentsview
@@ -71,7 +65,6 @@ make systemd-start SVC=agentsview
 
 ```sh
 env USER="$USER" HOME="$HOME" envsubst < "$(pwd)/agentsview.service.template" > "$(pwd)/agentsview.service"
-env USER="$USER" HOME="$HOME" envsubst < "$(pwd)/hermes-dashboard.service.template" > "$(pwd)/hermes-dashboard.service"
 ```
 
 The templates use `${USER}` for `User` and `Group`, and `${HOME}` for paths.
@@ -80,14 +73,12 @@ The templates use `${USER}` for `User` and `Group`, and `${HOME}` for paths.
 
 ```sh
 sudo ln -sf "$(pwd)/agentsview.service" /etc/systemd/system/agentsview.service
-sudo ln -sf "$(pwd)/hermes-dashboard.service" /etc/systemd/system/hermes-dashboard.service
 ```
 
 3. Create env file for additional environments (optional)
 
 ```sh
 touch ~/agentsview.env
-touch ~/hermes.env
 ```
 
 then put the required env there for each service.
@@ -102,7 +93,6 @@ All services now load `~/.bashrc` in `ExecStart` before running their command.
 sudo systemctl daemon-reload
 
 sudo systemctl enable --now agentsview
-sudo systemctl enable --now hermes-dashboard
 ```
 
 5. Check status and the journalctl log
