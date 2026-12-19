@@ -5,7 +5,7 @@ SYSTEMD_SERVICES := agentsview
 SYSTEMD_DIR := $(CURDIR)/systemd
 NGINX_DIR := $(CURDIR)/nginx
 NGINX_SITES_ENABLED := /etc/nginx/sites-enabled
-SPARKRUN_RECIPE := sparkrun/qwen4-35b-a3b-sglang/recipe.yaml
+SPARKRUN_RECIPE := sparkrun/qwen4-35b-a3b-infernix/recipe.yaml
 
 SVC ?=
 SERVICE ?= $(SVC)
