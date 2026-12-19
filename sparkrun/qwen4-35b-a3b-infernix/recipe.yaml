@@ -1,6 +1,6 @@
 description: Infernix (not vLLM) serving eugene-kamenev/Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix with MTP + n-gram drafting, int8 KV, 512K context
 model: eugene-kamenev/Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix
-container: infernix-deps:local
+container: infernix-gb10:local
 defaults:
   port: 8000
   host: 0.0.0.0
@@ -20,7 +20,7 @@ command: |
   HF_REPO_DIR=/root/.cache/huggingface/hub/models--eugene-kamenev--Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix
   SNAPSHOT="$HF_REPO_DIR/snapshots/$(cat "$HF_REPO_DIR/refs/main")"
   mkdir -p /cache
-  exec /src/build-native/apps/infernix-serve \
+  exec /usr/local/bin/infernix-serve \
     "$SNAPSHOT/Qwen4-35B-A3B-NVFP4-FastQ-RHT16-Infernix.infernix" \
     --model-id {served_model_name} \
     --expert-a4-activations --vision \
