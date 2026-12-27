@@ -11,7 +11,7 @@ SVC ?=
 SERVICE ?= $(SVC)
 SERVICES ?= $(if $(SERVICE),$(SERVICE),$(SYSTEMD_SERVICES))
 
-.PHONY: systemd-generate systemd-link systemd-enable systemd-disable systemd-start systemd-stop systemd-restart systemd-status systemd-logs systemd-refresh nginx-link nginx-link-hermes-dashboard nginx-link-hermes-webapp nginx-link-agentsview nginx-link-svelte nginx-link-vllm nginx-test nginx-reload sparkrun-run sparkrun-start sparkrun-stop sparkrun-status sparkrun-logs sparkrun-prune
+.PHONY: systemd-generate systemd-link systemd-enable systemd-disable systemd-start systemd-stop systemd-restart systemd-status systemd-logs systemd-refresh nginx-link nginx-link-hermes-dashboard nginx-link-hermes-webapp nginx-link-agentsview nginx-link-svelte nginx-link-zeroerp nginx-link-vllm nginx-test nginx-reload sparkrun-run sparkrun-start sparkrun-stop sparkrun-status sparkrun-logs sparkrun-prune
 
 systemd-generate:
 	@command -v envsubst >/dev/null 2>&1 || (echo "Error: envsubst not found. Install gettext package." && exit 1)
@@ -214,6 +214,14 @@ nginx-link-svelte:
 	@sudo nginx -t
 	@sudo systemctl reload nginx
 	@echo "Svelte nginx reloaded successfully"
+
+nginx-link-zeroerp:
+	@sudo mkdir -p $(NGINX_SITES_ENABLED)
+	@echo "Linking zeroerp.pi.ntsd.dev to $(NGINX_SITES_ENABLED)/"
+	@sudo ln -sf "$(NGINX_DIR)/zeroerp.pi.ntsd.dev" $(NGINX_SITES_ENABLED)/
+	@sudo nginx -t
+	@sudo systemctl reload nginx
+	@echo "ZeroERP nginx reloaded successfully"
 
 
 nginx-link-vllm:

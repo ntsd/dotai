@@ -6,6 +6,7 @@
 ├── nginx/                # Nginx reverse proxy configurations
 │   ├── hermes-dashboard.pi.ntsd.dev # Hermes dashboard reverse proxy
 │   ├── agentsview.pi.ntsd.dev       # AgentsView sessions Web UI reverse proxy
+│   ├── zeroerp.pi.ntsd.dev          # ZeroERP reverse proxy
 │   └── vllm.spark.ntsd.dev          # vLLM API reverse proxy
 ├── systemd/              # Systemd service files for 24/7 operation
 │   ├── README.md         # Systemd setup guide
@@ -80,6 +81,7 @@ sparkrun stop Qwen3.8-27B-NVFP4
 | `make nginx-link` | Link all nginx configs to `/etc/nginx/sites-enabled/`, test and reload nginx |
 | `make nginx-link-hermes` | Link Hermes dashboard nginx config, test and reload |
 | `make nginx-link-agentsview` | Link AgentsView nginx config, test and reload |
+| `make nginx-link-zeroerp` | Link ZeroERP nginx config, test and reload |
 | `make nginx-link-vllm` | Link vLLM nginx config, test and reload |
 | `make nginx-test` | Test nginx configuration (`nginx -t`) |
 | `make nginx-reload` | Test and reload nginx service |
